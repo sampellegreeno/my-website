@@ -7,7 +7,11 @@
   "redirects": [
     { "source": "/downloads/bassh/:path*", "destination": "/bassh", "permanent": false },
     { "source": "/cv/Sam-Green-Solution-Architecture-CV.docx", "destination": "/cv/Sam-Green-Solution-Architecture-CV.pdf", "permanent": false },
-    { "source": "/history/:version/cv/Sam-Green-Solution-Architecture-CV.docx", "destination": "/history/:version/cv/Sam-Green-Solution-Architecture-CV.pdf", "permanent": false }
+    { "source": "/history/:version/cv/Sam-Green-Solution-Architecture-CV.docx", "destination": "/history/:version/cv/Sam-Green-Solution-Architecture-CV.pdf", "permanent": false },
+    { "source": "/:page(projects|cv|experience|updates|books|history|search)", "destination": "/#/:page", "permanent": false },
+    { "source": "/:page(projects|cv|experience|updates|books|history|search)/", "destination": "/#/:page", "permanent": false },
+    { "source": "/projects/:projectId", "destination": "/#/projects/:projectId", "permanent": false },
+    { "source": "/projects/:projectId/", "destination": "/#/projects/:projectId", "permanent": false }
   ],
   "rewrites": [
     { "source": "/kapture", "destination": "/kapture/index.html" },
