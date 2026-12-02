@@ -4,6 +4,7 @@ export interface PersonalProject {
   title: string;
   href?: string;
   setupHref?: string;
+  websiteHref?: string;
   icon?: string;
   context: string;
   status?: string;
@@ -65,6 +66,7 @@ export const projects: PersonalProject[] = [
   {
     id: "kapture",
     title: "Kapture",
+    websiteHref: "https://kapturethat.media",
     icon: "/images/apps/kapture-icon.png",
     context: "Personal project · iOS & web",
     status: "In development",

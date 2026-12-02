@@ -10,7 +10,7 @@ const HomeIntro = () => (
   <div className="home-copy">
     <p className="screen-kicker">Sam Green</p>
     <h1 id="home-title">Solution consulting at ServiceNow.<br />Developing applications in my spare time<span className="accent-dot">.</span></h1>
-    <p className="screen-lede">I’m a Solution Consultant at ServiceNow. Outside work, I’m building bassh, highlighter and Kapture. This is where I share what I’m up to.</p>
+    <p className="screen-lede">This is where I share what I’m up to.</p>
     <p className="location-line"><MapPin size={14} aria-hidden="true" /> Based in the UAE</p>
     <div className="screen-actions">
       <Link className="primary-link" to="/projects">What I’m building <ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -33,6 +33,11 @@ const ProjectIntro = ({ project }: { project: PersonalProject }) => (
     <p className="screen-kicker">{project.context.replace("Personal project · ", "")} <span className="project-status">{project.status}</span></p>
     <h1 id="app-title">{project.title}</h1>
     <p className="app-summary">{project.summary}</p>
+    {project.websiteHref && (
+      <div className="screen-actions">
+        <a className="primary-link" href={project.websiteHref}>Visit {project.title}’s website <ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
+    )}
   </div>
 );
 

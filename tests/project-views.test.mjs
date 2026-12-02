@@ -45,6 +45,11 @@ test('bassh retains access to its tester setup page from its overview', () => {
   assert.match(render('/projects/bassh'), /href="\/bassh#setup"/);
 });
 
+test('Kapture links to its website before the app preview', () => {
+  const html = render('/projects/kapture');
+  assert.match(html, /<h1[^>]*>Kapture<\/h1>[\s\S]*<a\b[^>]*href="https:\/\/kapturethat\.media"[^>]*>Visit Kapture’s website[\s\S]*<aside class="screen-phone"/);
+});
+
 test('legacy career highlights open their own selected text with the parent role index', () => {
   const html = render('/experience?entry=aviation');
   assert.match(html, /<article id="aviation"/);
