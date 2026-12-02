@@ -54,6 +54,7 @@ export const projects: PersonalProject[] = [
     id: "ryw",
     slug: "highlighter",
     title: "highlighter",
+    icon: "/images/apps/icon-highlighter.png",
     context: "Personal project · iPhone",
     status: "In development",
     summary: "A map of my runs and the places they’ve taken me.",

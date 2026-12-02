@@ -11,7 +11,7 @@ test('highlighter keeps its established ID and uses its current name', () => {
   const project = projects.find(project => project.id === 'ryw');
   assert.ok(project, 'Keep the established ryw project identity');
   assert.equal(project.title, 'highlighter');
-  assert.equal(project.icon, undefined, 'Do not invent approved artwork for the rename');
+  assert.equal(project.icon, '/images/apps/icon-highlighter.png', 'Use the supplied highlighter app icon');
   assert.equal(project.screenshot, undefined, 'Do not invent a recording for the rename');
 });
 test('published app GIFs and still posters reserve their actual image dimensions', async () => {
