@@ -32,6 +32,18 @@ test('home shows ServiceNow as current and Salesforce as past above the personal
   assert.ok(html.indexOf('home-career') < html.indexOf('home-projects'), 'Career sits above Personal projects');
 });
 
+test('the Career block also appears in the mobile intro, above the phone launcher', async () => {
+  const html = render('/');
+  assert.equal((html.match(/class="home-career home-career--mobile"/g) ?? []).length, 1);
+  assert.ok(html.indexOf('home-career--mobile') < html.indexOf('class="screen-phone"'), 'Mobile Career sits above the launcher');
+  const css = postcss.parse(await readFile(new URL('../src/components/single-screen.css', import.meta.url), 'utf8'));
+  const hidden = css.nodes.find(node => node.selectors?.includes('.home-career--mobile'));
+  assert.equal(hidden?.nodes.find(node => node.prop === 'display')?.value, 'none');
+  const mobile = css.nodes.find(node => node.name === 'media' && node.params === '(max-width: 760px)');
+  const shown = mobile?.nodes.find(node => node.selectors?.includes('.home-career--mobile'));
+  assert.equal(shown?.nodes.find(node => node.prop === 'display')?.value, 'block');
+});
+
 test('the mobile launcher hides its status bar and the homepage hides its duplicate project list', async () => {
   const hiddenOnMobile = [
     ['iphone-showcase.css', '.device-stage:not(.app-overview) .demo-status-bar'],

@@ -6,6 +6,26 @@ import { ProjectLinks } from "@/components/ProjectLinks";
 import { SiteShell } from "@/components/SiteShell";
 import { projectOverviewPath, projects, type PersonalProject } from "@/data/projects";
 
+const CareerLogos = ({ mobile = false }: { mobile?: boolean }) => (
+  <section className={`home-career${mobile ? " home-career--mobile" : ""}`} aria-labelledby={mobile ? "career-title-mobile" : "career-title"}>
+    <p id={mobile ? "career-title-mobile" : "career-title"} className="screen-kicker">Career</p>
+    <ul className="career-logos">
+      <li>
+        <Link to="/experience?entry=servicenow-uae" aria-label="ServiceNow, current employer">
+          <span className="career-status">Current</span>
+          <img className="career-logo career-logo--servicenow" src="/images/logos/servicenow-logo.png" alt="" width="903" height="141" />
+        </Link>
+      </li>
+      <li>
+        <Link to="/experience?entry=salesforce" aria-label="Salesforce, past employer">
+          <span className="career-status">Past</span>
+          <img className="career-logo career-logo--salesforce" src="/images/logos/salesforce-logo.png" alt="" width="960" height="672" />
+        </Link>
+      </li>
+    </ul>
+  </section>
+);
+
 const HomeIntro = () => (
   <div className="home-copy">
     <p className="screen-kicker">Sam Green</p>
@@ -15,6 +35,7 @@ const HomeIntro = () => (
     <div className="screen-actions">
       <Link className="primary-link" to="/projects">What I’m building <ArrowUpRight size={16} aria-hidden="true" /></Link>
     </div>
+    <CareerLogos mobile />
   </div>
 );
 
@@ -50,26 +71,6 @@ const ProjectDetails = ({ project }: { project: PersonalProject }) => (
       <nav className="app-switcher" aria-label="Switch project">{projects.map(app => <Link key={app.id} to={projectOverviewPath(app)} aria-current={app.id === project.id ? "page" : undefined}>{app.title}</Link>)}</nav>
     </div>
   </div>
-);
-
-const CareerLogos = () => (
-  <section className="home-career" aria-labelledby="career-title">
-    <p id="career-title" className="screen-kicker">Career</p>
-    <ul className="career-logos">
-      <li>
-        <Link to="/experience?entry=servicenow-uae" aria-label="ServiceNow, current employer">
-          <span className="career-status">Current</span>
-          <img className="career-logo career-logo--servicenow" src="/images/logos/servicenow-logo.png" alt="" width="903" height="141" />
-        </Link>
-      </li>
-      <li>
-        <Link to="/experience?entry=salesforce" aria-label="Salesforce, past employer">
-          <span className="career-status">Past</span>
-          <img className="career-logo career-logo--salesforce" src="/images/logos/salesforce-logo.png" alt="" width="960" height="672" />
-        </Link>
-      </li>
-    </ul>
-  </section>
 );
 
 const Showcase = () => {

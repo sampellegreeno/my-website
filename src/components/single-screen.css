@@ -41,6 +41,7 @@
 }
 .home-career { margin-top: 32px; margin-bottom: 4px; }
 .home-career > .screen-kicker { margin-bottom: 12px; color: var(--site-muted); }
+.home-career--mobile { display: none; }
 .career-logos { display: flex; align-items: stretch; }
 .career-logos li { display: flex; }
 .career-logos li + li { margin-left: 28px; padding-left: 28px; border-left: 1px solid var(--site-line); }
@@ -120,6 +121,7 @@
   .device-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 22px; }
   .device-stage-intro, .screen-phone, .device-stage-details { grid-column: 1; grid-row: auto; }
   .home-screen .device-stage-details { display: none; }
+  .home-career--mobile { display: block; margin-top: 24px; }
   .home-copy .screen-kicker { margin-bottom: 16px; }
   .home-copy .screen-lede { line-height: 1.6; margin-top: 18px; }
   .home-copy .location-line { margin-top: 16px; }
