@@ -40,6 +40,7 @@ export const entries: CVEntry[] = [
     context: "March 2025 to present",
     paragraphs: [
       "I work with aviation and wealth management customers, working out how they could use ServiceNow and building demos to show it. Some of that work is around AI and automation for an airport and an international airline.",
+      "I support ServiceNow customers across the Middle East from Dubai. I bring my experience in enterprise presales, technology workflows and IT operations to those conversations.",
       "I proposed one place for five separate business units to access services. I built the demo and worked out how IT, HR, Customer Experience, App Development and Asset Management would fit together. I also run Executive Briefing Centre sessions in Ireland, the UK, UAE and Singapore.",
     ],
   },
@@ -50,6 +51,8 @@ export const entries: CVEntry[] = [
     context: "May 2023 to March 2025",
     paragraphs: [
       "I worked with healthcare, retail and education customers in Ireland. I built ServiceNow demos for executives and senior teams, helped account teams assess opportunities and helped customers get more use from their applications.",
+      "I designed and delivered ServiceNow solutions for Irish enterprise customers. I worked with the sales and solution consulting teams on tailored demos for ServiceNow User Group (SNUG), Summit and executive events.",
+      "In 2024, I chaired the ServiceNow Ireland Culture Champions committee, organising charity, learning and community activities. I also kept up to date with generative AI developments on the Now Platform and across enterprise software.",
     ],
   },
   {
@@ -59,6 +62,8 @@ export const entries: CVEntry[] = [
     context: "November 2021 to May 2023",
     paragraphs: [
       "I was the first EMEA Digital Specialist Solution Consultant for IT Operations Management and Service Operations. I helped account teams with opportunities involving several products, ran technical training and hosted monthly ITOM webinars.",
+      "From November 2021 to December 2022, I advised customers across EMEA on the Now Platform, the Common Service Data Model (CSDM), the Configuration Management Database (CMDB) and technology workflows, with a focus on IT Operations Management. I supported the initial growth of Service Operations across the EMEA digital go-to-market team, enabled sales teams, developed strategic initiatives and delivered webinars to support customer adoption and revenue goals.",
+      "From January to May 2023, I specialised in ITOM, supporting enterprise customers in financial services, telecommunications and the public sector. I also supported commercial sales teams in Sweden and Finland with ITOM solution consulting.",
     ],
   },
   {
@@ -68,6 +73,8 @@ export const entries: CVEntry[] = [
     context: "September 2018 to October 2021",
     paragraphs: [
       "I led solution engineering for small and medium businesses in professional services across the UK and Ireland. I also ran the Quip Black Belt programme, built a platform for weekly webinars and made training materials used by new sales colleagues across EMEA.",
+      "I designed and delivered tailored Salesforce demos for small and medium businesses and enterprise customers, using storytelling to connect what the platform can do with what the business needs. I built relationships with senior executives to support pipeline development and sales across the Salesforce ecosystem. The weekly webinar platform I developed was integrated with Salesforce campaign management.",
+      "I joined Salesforce in September 2018 on its year-long Success Graduate Programme as an Associate Solution Engineer, which was the start of my career in presales. I stayed an Associate Solution Engineer until August 2020, then became a Solution Engineer.",
     ],
   },
   {
