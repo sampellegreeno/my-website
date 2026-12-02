@@ -52,11 +52,9 @@ Never rebuild over a saved snapshot or copy an existing history tree into a new 
 
 ## bassh downloads and access
 
-[bassh setup](https://samjgreen.com/bassh) links to the standalone
-[download page](https://samjgreen.com/bassh/download) for testers. The Mac
-companion downloads after the server checks the shared password against the
-production `BASSH_MAC_DOWNLOAD_PASSWORD` secret. The iPhone section opens a
-prefilled email to Sam for access to the private TestFlight beta.
+[bassh](https://samjgreen.com/bassh) is not downloadable from the site. The page
+explains the app and asks visitors to email Sam for access to the Mac companion or
+the private iPhone TestFlight beta. `/bassh/download` redirects to it.
 
 Keep the versioned archives in `public/downloads/bassh/` unchanged and excluded
 from deployment. The old download URLs redirect to the setup page. For a new

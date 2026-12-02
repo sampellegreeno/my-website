@@ -13,6 +13,6 @@ test('plain app paths redirect to their hash routes', async () => {
     assert.ok(redirects.some(route => route.source === source), `${source} is redirected`);
   }
   // Dated snapshots and standalone app pages stay served from their own files.
-  assert.ok(!redirects.some(route => /^\/(?:bassh|kapture)\b/.test(route.source)));
+  assert.ok(!redirects.some(route => /^\/(?:bassh|kapture)\b/.test(route.source) && route.destination.includes('#')));
   assert.ok(!redirects.some(route => route.source.startsWith('/history/:') && route.destination.includes('#')));
 });

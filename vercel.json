@@ -5,6 +5,8 @@
   "buildCommand": "npx tsc --noEmit -p tsconfig.app.json && npm run build && node scripts/prune-vercel-output.mjs",
   "outputDirectory": "dist",
   "redirects": [
+    { "source": "/bassh/download", "destination": "/bassh", "permanent": false },
+    { "source": "/bassh/download/", "destination": "/bassh", "permanent": false },
     { "source": "/downloads/bassh/:path*", "destination": "/bassh", "permanent": false },
     { "source": "/cv/Sam-Green-Solution-Architecture-CV.docx", "destination": "/cv/Sam-Green-Solution-Architecture-CV.pdf", "permanent": false },
     { "source": "/history/:version/cv/Sam-Green-Solution-Architecture-CV.docx", "destination": "/history/:version/cv/Sam-Green-Solution-Architecture-CV.pdf", "permanent": false },
@@ -17,8 +19,6 @@
     { "source": "/kapture", "destination": "/kapture/index.html" },
     { "source": "/kapture/", "destination": "/kapture/index.html" },
     { "source": "/bassh", "destination": "/bassh/index.html" },
-    { "source": "/bassh/", "destination": "/bassh/index.html" },
-    { "source": "/bassh/download", "destination": "/bassh/download/index.html" },
-    { "source": "/bassh/download/", "destination": "/bassh/download/index.html" }
+    { "source": "/bassh/", "destination": "/bassh/index.html" }
   ]
 }
