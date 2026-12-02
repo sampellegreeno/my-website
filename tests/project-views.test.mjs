@@ -52,7 +52,7 @@ test('Kapture links to its website before the app preview', () => {
 
 test('legacy career highlights open their own selected text with the parent role index', () => {
   const html = render('/experience?entry=aviation');
-  assert.match(html, /<article id="aviation"/);
+  assert.match(html, /<section id="aviation"/);
   for (const id of ['servicenow-uae', 'servicenow-ireland', 'servicenow-itom', 'salesforce']) assert.match(html, new RegExp(`href="/experience\\?entry=${id}"`));
   assert.match(html, /AI and automation in aviation/);
 });

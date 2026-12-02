@@ -48,6 +48,7 @@ const CV = () => {
                   <p className="article-context">{section.label} · {entry.context}</p>
                   <h2 id={`title-cv-${entry.id}`}>{entry.title}</h2>
                   {entry.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                  {entry.bullets && <ul className="experience-bullets">{entry.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}
                   {entry.id === "contact" && (
                     <div className="mt-4 flex flex-wrap gap-5">
                       <a className="nav-link" href="mailto:sam.jgreen@icloud.com">Email Sam</a>

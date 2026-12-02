@@ -1,8 +1,12 @@
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { SiteShell } from "@/components/SiteShell";
 import { PageHeading } from "@/components/PageHeading";
 import { cvDownloads, entries } from "@/data/cv";
 import "./collection-views.css";
+
+const companyOf = (title: string) => title.split(" | ")[0];
+const roleOf = (title: string) => title.split(" | ").slice(1).join(" | ");
 
 const Experience = () => {
   const { search } = useLocation();
@@ -11,39 +15,84 @@ const Experience = () => {
   const highlights = entries.filter(entry => entry.section === "work");
   const selectedHighlight = highlights.find(entry => entry.id === selectedId);
   const selectedRole = roles.find(entry => entry.id === (selectedHighlight?.roleId ?? selectedId)) ?? roles[0];
-  const selectedEntry = selectedHighlight?.roleId === selectedRole.id ? selectedHighlight : selectedRole;
-  const roleHighlights = highlights.filter(entry => entry.roleId === selectedRole.id);
+  const companies = Array.from(new Set(roles.map(role => companyOf(role.title))));
+  const selectedCompany = companyOf(selectedRole.title);
+  const companyRoles = roles.filter(role => companyOf(role.title) === selectedCompany);
+  const scrollTargetId = selectedHighlight?.roleId === selectedRole.id ? selectedHighlight.id : selectedRole.id;
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeRoleId, setActiveRoleId] = useState(selectedRole.id);
+
+  useEffect(() => {
+    const box = scrollRef.current;
+    if (!box) return;
+    setActiveRoleId(selectedRole.id);
+    const target = box.querySelector<HTMLElement>(`[id="${scrollTargetId}"]`);
+    const top = target ? target.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop : 0;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    box.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [selectedRole.id, scrollTargetId]);
+
+  const updateActiveRole = () => {
+    const box = scrollRef.current;
+    if (!box) return;
+    const sections = Array.from(box.querySelectorAll<HTMLElement>("[data-role-section]"));
+    const boxTop = box.getBoundingClientRect().top;
+    const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top - boxTop <= 32) current = section;
+    }
+    if (atBottom && box.scrollTop > 0) current = sections[sections.length - 1];
+    if (current) setActiveRoleId(current.id);
+  };
 
   return (
     <SiteShell>
       <section className="collection-view experience-view" aria-labelledby="experience-title">
         <PageHeading className="collection-heading" eyebrow="Work" id="experience-title" title="Experience" description="What I do at ServiceNow, and what I did before that." />
         <div className="collection-layout">
-          <nav className="collection-index" aria-label="Roles">
+          <nav className="collection-index experience-index" aria-label="Roles">
             <ul>
-              {roles.map(role => (
-                <li key={role.id}>
-                  <Link to={`/experience?entry=${role.id}`} aria-current={role.id === selectedRole.id ? "true" : undefined}>
-                    <span className="collection-index-label">{role.title.split(" | ")[0]}</span>
-                    <span className="collection-index-description">{role.title.split(" | ").slice(1).join(" | ")}</span>
-                    <span className="collection-index-meta">{role.context}</span>
-                  </Link>
-                </li>
-              ))}
+              {companies.map(company => {
+                const rolesAtCompany = roles.filter(role => companyOf(role.title) === company);
+                return (
+                  <li key={company}>
+                    <Link className="experience-company" to={`/experience?entry=${rolesAtCompany[0].id}`} aria-current={company === selectedCompany ? "page" : undefined}>
+                      {company}
+                    </Link>
+                    <ul className="experience-roles">
+                      {rolesAtCompany.map(role => (
+                        <li key={role.id}>
+                          <Link to={`/experience?entry=${role.id}`} aria-current={company === selectedCompany && role.id === activeRoleId ? "true" : undefined}>
+                            <span className="collection-index-description">{roleOf(role.title)}</span>
+                            <span className="collection-index-meta">{role.context}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
           <div className="collection-detail">
-            {roleHighlights.length > 0 && (
-              <nav className="collection-subnav" aria-label="Role overview and highlights">
-                <Link to={`/experience?entry=${selectedRole.id}`} aria-current={selectedEntry.id === selectedRole.id ? "page" : undefined}>Role overview</Link>
-                {roleHighlights.map(highlight => <Link key={highlight.id} to={`/experience?entry=${highlight.id}`} aria-current={selectedEntry.id === highlight.id ? "page" : undefined}>{highlight.title}</Link>)}
-              </nav>
-            )}
-            <article id={selectedEntry.id} className="collection-article" aria-labelledby={`title-${selectedEntry.id}`}>
-              <p className="article-context">{selectedEntry.context}</p>
-              <h2 id={`title-${selectedEntry.id}`}>{selectedEntry.title}</h2>
-              {selectedEntry.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            </article>
+            <div ref={scrollRef} className="experience-scroll" role="region" tabIndex={0} aria-label={`${selectedCompany} roles`} onScroll={updateActiveRole}>
+              {companyRoles.map(role => (
+                <article key={role.id} id={role.id} data-role-section className="collection-article experience-role" aria-labelledby={`title-${role.id}`}>
+                  <p className="article-context">{role.context}</p>
+                  <h2 id={`title-${role.id}`}>{roleOf(role.title)}</h2>
+                  {role.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  {role.bullets && <ul className="experience-bullets">{role.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}
+                  {highlights.filter(highlight => highlight.roleId === role.id).map(highlight => (
+                    <section key={highlight.id} id={highlight.id} className="experience-highlight" aria-labelledby={`title-${highlight.id}`}>
+                      <h3 id={`title-${highlight.id}`}>{highlight.title}</h3>
+                      {highlight.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                    </section>
+                  ))}
+                </article>
+              ))}
+            </div>
           </div>
         </div>
         <div className="collection-footer collection-links">

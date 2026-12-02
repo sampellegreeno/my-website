@@ -9,11 +9,14 @@ function render(route) {
 }
 
 const roles = [
-  ['servicenow-uae', 'I work with aviation and wealth management customers'],
-  ['servicenow-ireland', 'I worked with healthcare, retail and education customers in Ireland.'],
+  ['servicenow-uae', 'I work with enterprise customers in aviation and wealth management'],
+  ['servicenow-ireland', 'I designed and delivered ServiceNow solutions for enterprise customers across healthcare, retail and education in Ireland.'],
   ['servicenow-itom', 'I was the first EMEA Digital Specialist Solution Consultant'],
-  ['salesforce', 'I led solution engineering for small and medium businesses in professional services across the UK and Ireland.'],
+  ['salesforce', 'I worked as a Solution Engineer in Salesforce’s UK'],
+  ['salesforce-success-graduate', 'I joined Salesforce’s Success Graduate Programme straight out of university'],
 ];
+const serviceNow = roles.slice(0, 3);
+const salesforce = roles.slice(3);
 const highlights = [
   ['enterprise-front-door', 'servicenow-uae', 'I proposed one place for people in five separate business units to access services.'],
   ['aviation', 'servicenow-uae', 'I’m working on AI and automation ideas for an airport and an international airline.'],
@@ -21,9 +24,9 @@ const highlights = [
   ['quip', 'salesforce', 'I ran the Quip Black Belt programme and built a platform'],
 ];
 
-function assertRoleIndex(html, selectedRole) {
+function assertRoleIndex(html, company) {
   for (const [id] of roles) assert.ok(html.includes(`href="/experience?entry=${id}"`), `Keep ${id} reachable`);
-  assert.ok(new RegExp(`<a(?=[^>]*href="/experience\\?entry=${selectedRole}")(?=[^>]*aria-current="true")[^>]*>`).test(html), `Mark ${selectedRole} as the selected role`);
+  assert.ok(new RegExp(`<a(?=[^>]*class="experience-company")(?=[^>]*aria-current="page")[^>]*>${company}</a>`).test(html), `Mark ${company} as the selected company`);
 }
 
 test('Experience keeps the home portrait at the start of the site header', () => {
@@ -31,51 +34,64 @@ test('Experience keeps the home portrait at the start of the site header', () =>
   assert.match(html, /<header class="site-header"><a[^>]*aria-label="Sam Green home"[^>]*><img[^>]*src="\/images\/sam-green-portrait\.jpg"[^>]*\/><\/a><nav[^>]*aria-label="Main navigation"/);
 });
 
-test('Experience defaults to the current role and keeps the CV and credentials directly reachable', () => {
+test('Experience groups roles under their company with indented role links', () => {
   const html = render('/experience');
-  assert.equal((html.match(/<article\b/g) ?? []).length, 1);
-  assert.ok(html.includes('<article id="servicenow-uae"'));
-  assertRoleIndex(html, 'servicenow-uae');
+  assert.match(html, /class="experience-company"[^>]*>ServiceNow<\/a><ul class="experience-roles">/);
+  assert.match(html, /class="experience-company"[^>]*>Salesforce<\/a><ul class="experience-roles">/);
+  assert.match(html, /Senior Solution Consultant, UAE<\/span><span[^>]*>March 2025 to present/);
+});
+
+test('Experience defaults to ServiceNow with all three roles in one scrolling region', () => {
+  const html = render('/experience');
+  assert.match(html, /<div[^>]*class="experience-scroll"[^>]*role="region"[^>]*tabindex="0"/);
+  assert.equal((html.match(/<article\b/g) ?? []).length, 3);
+  for (const [id, sentence] of serviceNow) {
+    assert.ok(html.includes(`<article id="${id}"`), id);
+    assert.ok(html.includes(sentence), sentence);
+  }
+  for (const [, sentence] of salesforce) assert.ok(!html.includes(sentence), 'Salesforce stays behind its link');
+  assertRoleIndex(html, 'ServiceNow');
+  assert.ok(new RegExp('<a(?=[^>]*href="/experience\\?entry=servicenow-uae")(?=[^>]*aria-current="true")[^>]*>').test(html), 'The first role starts highlighted');
+  for (const [id, parent, sentence] of highlights) assert.equal(html.includes(`id="${id}"`) && html.includes(sentence), parent === 'servicenow-uae', id);
   assert.match(html, /href="\/cv\/Sam-Green-Solution-Architecture-CV\.pdf"[^>]*download/);
   assert.match(html, /href="\/cv\?section=qualifications"/);
   assert.match(html, /href="\/cv"/);
   assert.doesNotMatch(html, /href="\/search(?:[?\/"])/);
-  for (const [id, parent] of highlights) {
-    if (parent === 'servicenow-uae') assert.ok(html.includes(`href="/experience?entry=${id}"`));
-  }
-  for (const [, sentence] of roles.slice(1)) assert.ok(!html.includes(sentence), 'Other role descriptions stay behind their links');
-  for (const [, , sentence] of highlights) assert.ok(!html.includes(sentence), 'Highlight paragraphs are selected individually');
 });
 
-for (const [id, sentence] of roles) {
-  test(`the ${id} URL shows that role without stacking every role description`, () => {
+for (const id of ['servicenow-ireland', 'servicenow-itom']) {
+  test(`the ${id} URL shows the whole ServiceNow block with that role highlighted`, () => {
     const html = render(`/experience?entry=${id}`);
-    assert.equal((html.match(/<article\b/g) ?? []).length, 1);
-    assert.ok(html.includes(`<article id="${id}"`));
-    assertRoleIndex(html, id);
-    for (const [roleId, roleSentence] of roles) assert.equal(html.includes(roleSentence), roleId === id, roleSentence);
-    for (const [highlightId, parent] of highlights) {
-      if (parent === id) assert.ok(html.includes(`href="/experience?entry=${highlightId}"`));
-    }
-    assert.ok(html.includes(sentence));
+    assert.equal((html.match(/<article\b/g) ?? []).length, 3);
+    assertRoleIndex(html, 'ServiceNow');
+    assert.ok(new RegExp(`<a(?=[^>]*href="/experience\\?entry=${id}")(?=[^>]*aria-current="true")[^>]*>`).test(html));
   });
 }
 
-for (const [id, parent, sentence] of highlights) {
-  test(`the ${id} highlight URL selects its parent role and only its own description`, () => {
-    const html = render(`/experience?entry=${id}`);
-    assert.equal((html.match(/<article\b/g) ?? []).length, 1);
-    assert.ok(html.includes(`<article id="${id}"`));
-    assertRoleIndex(html, parent);
-    assert.ok(new RegExp(`<a(?=[^>]*href="/experience\\?entry=${id}")(?=[^>]*aria-current="page")[^>]*>`).test(html), `Mark ${id} as the selected highlight`);
-    for (const [highlightId, , highlightSentence] of highlights) assert.equal(html.includes(highlightSentence), highlightId === id, highlightSentence);
-    for (const [, roleSentence] of roles) assert.ok(!html.includes(roleSentence), 'A highlight replaces the role description');
-    assert.ok(html.includes(sentence));
-  });
-}
+test('the Salesforce URL shows both Salesforce roles, certifications included, and no ServiceNow content', () => {
+  const html = render('/experience?entry=salesforce');
+  assert.equal((html.match(/<article\b/g) ?? []).length, 2);
+  for (const [id, sentence] of salesforce) {
+    assert.ok(html.includes(`<article id="${id}"`), id);
+    assert.ok(html.includes(sentence), sentence);
+  }
+  assert.match(html, /class="experience-company"[^>]*aria-current="page"[^>]*>Salesforce<\/a>/);
+  for (const [, sentence] of serviceNow) assert.ok(!html.includes(sentence));
+  assert.ok(html.includes(highlights[3][2]));
+  assert.match(html, /<ul class="experience-bullets">(?:<li>[^<]+<\/li>){6}<\/ul>/);
+  assert.ok(html.indexOf('experience-bullets') > html.indexOf('<article id="salesforce"') && html.indexOf('experience-bullets') < html.indexOf('<article id="salesforce-success-graduate"'), 'Certifications close the Solution Engineer role');
+});
 
-test('an unknown Experience entry falls back to the current role', () => {
+test('a career highlight URL selects its company and parent role', () => {
+  const html = render('/experience?entry=aviation');
+  assert.ok(html.includes('<section id="aviation"'));
+  assert.match(html, /AI and automation in aviation/);
+  assertRoleIndex(html, 'ServiceNow');
+  assert.ok(new RegExp('<a(?=[^>]*href="/experience\\?entry=servicenow-uae")(?=[^>]*aria-current="true")[^>]*>').test(html));
+});
+
+test('an unknown Experience entry falls back to ServiceNow', () => {
   const html = render('/experience?entry=missing-entry');
   assert.ok(html.includes('<article id="servicenow-uae"'));
-  assertRoleIndex(html, 'servicenow-uae');
+  assertRoleIndex(html, 'ServiceNow');
 });
