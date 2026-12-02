@@ -32,6 +32,11 @@ test('home shows ServiceNow as current and Salesforce as past above the personal
   assert.ok(html.indexOf('home-career') < html.indexOf('home-projects'), 'Career sits above Personal projects');
 });
 
+test('only the home page opts into the one-screen layout that starts beside the portrait', () => {
+  assert.match(render('/'), /class="site-frame site-frame--home"/);
+  for (const route of ['/projects', '/experience', '/cv']) assert.doesNotMatch(render(route), /site-frame--home/, route);
+});
+
 test('the Career block also appears in the mobile intro, above the phone launcher', async () => {
   const html = render('/');
   assert.equal((html.match(/class="home-career home-career--mobile"/g) ?? []).length, 1);
@@ -108,7 +113,7 @@ test('home, project index and every app use one phone with an expanded layout fo
     assert.equal((html.match(/class="phone-showcase-device"/g) ?? []).length, 1, route);
     if (route.startsWith('/projects/')) {
       assert.match(html, /<section class="device-stage app-overview"/, route);
-      assert.match(html, /class="device-stage-intro"[\s\S]*<\/h1>[\s\S]*<aside class="screen-phone"[\s\S]*<\/aside><div class="device-stage-details"/, route);
+      assert.match(html, /class="device-stage-intro"[\s\S]*<\/h1>[\s\S]*<div class="device-stage-details"[\s\S]*<aside class="screen-phone"/, route, 'The description reads before the phone demo');
     }
   }
 });

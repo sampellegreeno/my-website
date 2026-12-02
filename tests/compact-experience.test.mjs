@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 
-function render(route) {
-  const result = spawnSync(process.execPath, ['tests/render-site.mjs', route], { encoding: 'utf8', env: { ...process.env, NODE_ENV: 'development' } });
+function render(route, mode) {
+  const result = spawnSync(process.execPath, ['tests/render-site.mjs', route, ...(mode ? [mode] : [])], { encoding: 'utf8', env: { ...process.env, NODE_ENV: 'development' } });
   assert.equal(result.status, 0, result.stderr);
   return result.stdout;
 }
@@ -94,4 +94,20 @@ test('an unknown Experience entry falls back to ServiceNow', () => {
   const html = render('/experience?entry=missing-entry');
   assert.ok(html.includes('<article id="servicenow-uae"'));
   assertRoleIndex(html, 'ServiceNow');
+});
+
+test('on mobile, Experience lists every role as a disclosure with only the linked role open', () => {
+  const html = render('/experience?entry=servicenow-itom', 'mobile');
+  assert.doesNotMatch(html, /class="experience-scroll"|class="collection-index[ "]/, 'The two-pane layout is desktop only');
+  assert.match(html, /<h2 id="company-servicenow">ServiceNow<\/h2>[\s\S]*<h2 id="company-salesforce">Salesforce<\/h2>/);
+  const disclosures = [...html.matchAll(/<details\b([^>]*)>/g)].map(([, attributes]) => [attributes.match(/id="([^"]+)"/)[1], /\bopen=""/.test(attributes)]);
+  assert.deepEqual(disclosures, roles.map(([id]) => [id, id === 'servicenow-itom']));
+  for (const [, sentence] of roles) assert.ok(html.includes(sentence), 'Every role stays in the document for find-in-page');
+  assert.match(html, /href="\/cv\/Sam-Green-Solution-Architecture-CV\.pdf"[^>]*download/);
+});
+
+test('on mobile, a highlight link opens its parent role', () => {
+  const html = render('/experience?entry=quip', 'mobile');
+  assert.match(html, /<details\b(?=[^>]*id="salesforce")(?=[^>]*open="")[^>]*>[\s\S]*<section id="quip"/);
+  assert.doesNotMatch(html, /<details\b(?=[^>]*id="servicenow-uae")(?=[^>]*open="")/);
 });

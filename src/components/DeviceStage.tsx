@@ -17,10 +17,11 @@ export const DeviceStage = ({ headingId, className = "", intro, details, selecte
   return (
     <section className={`device-stage${className ? ` ${className}` : ""}`} aria-labelledby={headingId}>
       <div className="device-stage-intro">{intro}</div>
+      {/* Details precede the phone so single-column layouts read the description before the demo. */}
+      {details && <div className="device-stage-details">{details}</div>}
       <aside className="screen-phone" aria-label={selected ? `${selected.title} preview` : "Explore my apps"}>
         <IPhoneShowcase selectedId={selectedId} onSelectProject={app => navigate(projectOverviewPath(app))} onHome={() => navigate("/projects")} />
       </aside>
-      {details && <div className="device-stage-details">{details}</div>}
     </section>
   );
 };

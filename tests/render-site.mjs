@@ -29,6 +29,9 @@ try {
     if (process.argv[3] === 'reduced-motion') {
       globalThis.window = { matchMedia: query => ({ matches: query === '(prefers-reduced-motion: reduce)' }) };
     }
+    if (process.argv[3] === 'mobile') {
+      globalThis.window = { matchMedia: query => ({ matches: query === '(max-width: 760px)' }) };
+    }
     process.stdout.write(renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [route] },
       createElement(Routes, null, createElement(Route, { path, element: createElement(Page) })))));
   } finally { await server.close(); }
