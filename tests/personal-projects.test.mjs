@@ -14,14 +14,17 @@ test('highlighter keeps its established ID and uses its current name', () => {
   assert.equal(project.icon, '/images/apps/icon-highlighter.png', 'Use the supplied highlighter app icon');
   assert.equal(project.screenshot, undefined, 'Do not invent a recording for the rename');
 });
-test('published app GIFs and still posters reserve their actual image dimensions', async () => {
+test('published app recordings are light MP4s with posters that reserve their actual dimensions', async () => {
   assert.equal(projects.find(project => project.id === 'ryw').screenshot, undefined, 'highlighter’s previous image is withdrawn');
   for (const project of projects.filter(project => project.id !== 'ryw')) {
     assert.ok(project.screenshot, `${project.title} needs a screenshot`);
     const { src, poster, width, height } = project.screenshot;
-    assert.match(src, /^\/images\/apps\/[a-z-]+\.gif$/);
-    const gif = await readFile(new URL(`../public${src}`, import.meta.url));
-    assert.match(gif.subarray(0, 6).toString(), /^GIF8[79]a$/);
+    assert.match(src, /^\/images\/apps\/[a-z-]+\.mp4$/);
+    const video = await readFile(new URL(`../public${src}`, import.meta.url));
+    assert.equal(video.subarray(4, 8).toString(), 'ftyp', `${project.title} recording is an MP4`);
+    assert.ok(video.length < 1024 * 1024, `${project.title} recording stays under 1 MB`);
+    // Dated snapshots still reference the original GIF, so it stays published at the same path.
+    const gif = await readFile(new URL(`../public${src.replace(/\.mp4$/, '.gif')}`, import.meta.url));
     assert.equal(gif.readUInt16LE(6), width, `${project.title} GIF width`);
     assert.equal(gif.readUInt16LE(8), height, `${project.title} GIF height`);
     assert.match(poster, /^\/images\/apps\/[a-z-]+\.png$/);

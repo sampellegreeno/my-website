@@ -14,7 +14,7 @@ const SiteHistory = () => {
   return (
     <SiteShell>
       <section className="collection-view history-view" aria-labelledby="history-title">
-        <PageHeading className="collection-heading" eyebrow="Older versions" id="history-title" title="Site history" description="I’ve kept the old versions here, with a few notes on what I changed." />
+        <PageHeading className="collection-heading" id="history-title" title="Site history" description="I’ve kept the old versions here, with a few notes on what I changed." />
         {selectedVersion ? (
           <div className="collection-layout">
             <nav className="collection-index" aria-label="Saved editions">
@@ -42,7 +42,7 @@ const SiteHistory = () => {
         )}
         <div className="collection-footer collection-current">
           <p><span>Current site</span> A lighter background, shorter pages and a phone showing app recordings.</p>
-          <Link className="text-link" to="/">Back to the homepage <span aria-hidden="true">↗</span></Link>
+          <Link className="text-link" to="/">Back to the homepage</Link>
         </div>
       </section>
     </SiteShell>

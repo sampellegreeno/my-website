@@ -13,13 +13,13 @@ const CareerLogos = ({ mobile = false }: { mobile?: boolean }) => (
       <li>
         <Link to="/experience?entry=servicenow-uae" aria-label="ServiceNow, current employer">
           <span className="career-status">Current</span>
-          <img className="career-logo career-logo--servicenow" src="/images/logos/servicenow-logo.png" alt="" width="903" height="141" />
+          <img className="career-logo career-logo--servicenow" src="/images/logos/servicenow-logo-300.png" alt="" width="300" height="47" />
         </Link>
       </li>
       <li>
         <Link to="/experience?entry=salesforce" aria-label="Salesforce, past employer">
           <span className="career-status">Past</span>
-          <img className="career-logo career-logo--salesforce" src="/images/logos/salesforce-logo.png" alt="" width="960" height="672" />
+          <img className="career-logo career-logo--salesforce" src="/images/logos/salesforce-logo-112.png" alt="" width="112" height="78" />
         </Link>
       </li>
     </ul>

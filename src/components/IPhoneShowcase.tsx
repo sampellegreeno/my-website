@@ -208,7 +208,7 @@ export const IPhoneShowcase = ({ projects = personalProjects, selectedId, onSele
           {selected && (
             <div className="demo-open-app" key={selected.id}>
               {recording ? (
-                failed ? <p className="demo-load-error" role="alert">This recording couldn’t load. Return home and open the app to try again.</p> : <img className="demo-recording" src={playing ? recording.src : recording.poster} alt={recording.alt} width={recording.width} height={recording.height} decoding="async" onError={() => setPlayback({ id: selected.id, playing: false, failed: true })} />
+                failed ? <p className="demo-load-error" role="alert">This recording couldn’t load. Return home and open the app to try again.</p> : playing ? <video className="demo-recording" src={recording.src} poster={recording.poster} aria-label={recording.alt} width={recording.width} height={recording.height} autoPlay muted loop playsInline disablePictureInPicture onError={() => setPlayback({ id: selected.id, playing: false, failed: true })} /> : <img className="demo-recording" src={recording.poster} alt={recording.alt} width={recording.width} height={recording.height} decoding="async" onError={() => setPlayback({ id: selected.id, playing: false, failed: true })} />
               ) : (
                 <div className="demo-project-overview">
                   <p className="demo-overview-label">Project overview</p>

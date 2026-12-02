@@ -31,7 +31,7 @@ export const projects: PersonalProject[] = [
     title: "bassh",
     href: "/bassh",
     setupHref: "/bassh#setup",
-    icon: "/bassh/icon.png",
+    icon: "/images/apps/bassh-icon.png",
     context: "Personal project · iPhone & Mac",
     status: "Private testing",
     summary: "My Mac’s terminal on my iPhone, for when I’m away from my desk.",
@@ -42,7 +42,7 @@ export const projects: PersonalProject[] = [
       "The Mac app needs macOS 15 or later and works on Apple Silicon and Intel. The iPhone app is in private testing. Downloads aren’t available here yet, but there’s a setup guide for existing testers. You can email me for release updates.",
     ],
     screenshot: {
-      src: "/images/apps/bassh-demo.gif",
+      src: "/images/apps/bassh-demo.mp4",
       poster: "/images/apps/bassh-demo-poster.png",
       alt: "A recording of bassh running shell commands over SSH in a disposable Mac demo project.",
       caption: "Run your Mac’s tools from your iPhone.",
@@ -77,7 +77,7 @@ export const projects: PersonalProject[] = [
       "The app keeps project requests, messages, tasks and files together, from the first conversation through to handing over the work. It’s still in development.",
     ],
     screenshot: {
-      src: "/images/apps/kapture-journey-demo.gif",
+      src: "/images/apps/kapture-journey-demo.mp4",
       poster: "/images/apps/kapture-journey-demo-poster.png",
       alt: "Kapture demo: discover a creator in Explore, browse their photos, review a project’s status, tasks and uploads, then open your own portfolio.",
       caption: "From discovering a creator to managing a project and your own portfolio.",

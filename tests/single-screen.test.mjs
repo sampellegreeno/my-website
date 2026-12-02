@@ -26,7 +26,7 @@ test('home exposes the complete app collection, contact, CV and history in a com
 
 test('home shows ServiceNow as current and Salesforce as past above the personal projects', () => {
   const html = render('/');
-  assert.match(html, /<section class="home-career"[^>]*>[\s\S]*?Current<\/span><img[^>]*src="\/images\/logos\/servicenow-logo\.png"[\s\S]*?Past<\/span><img[^>]*src="\/images\/logos\/salesforce-logo\.png"/);
+  assert.match(html, /<section class="home-career"[^>]*>[\s\S]*?Current<\/span><img[^>]*src="\/images\/logos\/servicenow-logo-300\.png"[\s\S]*?Past<\/span><img[^>]*src="\/images\/logos\/salesforce-logo-112\.png"/);
   assert.match(html, /aria-label="ServiceNow, current employer"/);
   assert.match(html, /aria-label="Salesforce, past employer"/);
   assert.ok(html.indexOf('home-career') < html.indexOf('home-projects'), 'Career sits above Personal projects');
@@ -117,7 +117,7 @@ test('missing pages retain the common home mark, navigation and a recovery link'
   const html = render('/404');
   assert.match(html, /class="site-frame/);
   assert.match(html, /aria-label="Sam Green home"/);
-  assert.match(html, /src="\/images\/sam-green-portrait\.jpg"/);
+  assert.match(html, /src="\/images\/sam-green-portrait-200\.jpg"/);
   assert.match(html, /<h1[^>]*>Page not found<\/h1>/);
   assert.match(html, /href="\/projects"/);
   assert.match(html, /href="\/history"/);

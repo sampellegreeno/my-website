@@ -31,7 +31,7 @@ function assertRoleIndex(html, company) {
 
 test('Experience keeps the home portrait at the start of the site header', () => {
   const html = render('/experience');
-  assert.match(html, /<header class="site-header"><a[^>]*aria-label="Sam Green home"[^>]*><img[^>]*src="\/images\/sam-green-portrait\.jpg"[^>]*\/><\/a><nav[^>]*aria-label="Main navigation"/);
+  assert.match(html, /<header class="site-header"><a[^>]*aria-label="Sam Green home"[^>]*><img[^>]*src="\/images\/sam-green-portrait-200\.jpg"[^>]*\/><\/a><nav[^>]*aria-label="Main navigation"/);
 });
 
 test('Experience groups roles under their company with indented role links', () => {

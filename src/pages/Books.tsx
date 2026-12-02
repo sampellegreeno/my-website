@@ -25,7 +25,7 @@ const BookArticle = ({ book }: { book: BookEntry }) => {
 const Books = () => {
   return (
     <SiteShell>
-      <PageHeading eyebrow="Reading" title="Books" description="What I’m reading, and a few notes along the way." />
+      <PageHeading title="Books" description="What I’m reading, and a few notes along the way." />
       {publicContent.books.length === 0 ? (
         <div className="empty-state"><h2>I haven’t added any books yet.</h2><p>I’ll put them here as I go.</p></div>
       ) : statuses.map(status => {
