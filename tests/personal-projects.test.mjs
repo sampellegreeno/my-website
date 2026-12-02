@@ -12,21 +12,22 @@ test('highlighter keeps its established ID and uses its current name', () => {
   assert.ok(project, 'Keep the established ryw project identity');
   assert.equal(project.title, 'highlighter');
   assert.equal(project.icon, '/images/apps/icon-highlighter.png', 'Use the supplied highlighter app icon');
-  assert.equal(project.screenshot, undefined, 'Do not invent a recording for the rename');
+  assert.equal(project.screenshot?.src, '/images/apps/highlighter-demo.mp4', 'Use the owner-supplied highlighter recording');
 });
 test('published app recordings are light MP4s with posters that reserve their actual dimensions', async () => {
-  assert.equal(projects.find(project => project.id === 'ryw').screenshot, undefined, 'highlighter’s previous image is withdrawn');
-  for (const project of projects.filter(project => project.id !== 'ryw')) {
+  for (const project of projects) {
     assert.ok(project.screenshot, `${project.title} needs a screenshot`);
     const { src, poster, width, height } = project.screenshot;
     assert.match(src, /^\/images\/apps\/[a-z-]+\.mp4$/);
     const video = await readFile(new URL(`../public${src}`, import.meta.url));
     assert.equal(video.subarray(4, 8).toString(), 'ftyp', `${project.title} recording is an MP4`);
     assert.ok(video.length < 1024 * 1024, `${project.title} recording stays under 1 MB`);
-    // Dated snapshots still reference the original GIF, so it stays published at the same path.
+    // Dated snapshots still reference the original GIFs, so those stay published at the same path.
+    if (project.id !== 'ryw') {
     const gif = await readFile(new URL(`../public${src.replace(/\.mp4$/, '.gif')}`, import.meta.url));
     assert.equal(gif.readUInt16LE(6), width, `${project.title} GIF width`);
     assert.equal(gif.readUInt16LE(8), height, `${project.title} GIF height`);
+    }
     assert.match(poster, /^\/images\/apps\/[a-z-]+\.png$/);
     const png = await readFile(new URL(`../public${poster}`, import.meta.url));
     assert.equal(png.subarray(1, 4).toString(), 'PNG');

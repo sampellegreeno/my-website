@@ -20,7 +20,7 @@ for (const route of ['/', '/projects']) {
     assert.doesNotMatch(html, /<img\b[^>]*src="[^"]+(?:\.gif|-demo-poster\.png)"/);
     assert.doesNotMatch(html, /images\/apps\/(?:ryw|highlighter)-/);
     assert.match(html, /class="project-link-title">highlighter<\/span>/);
-    assert.match(html, /aria-label="Open highlighter overview"/);
+    assert.match(html, /aria-label="Open highlighter demo"/);
     assert.doesNotMatch(html, />RYW</);
   });
 }
@@ -31,13 +31,13 @@ for (const route of ['/projects/highlighter', '/projects/ryw', '/projects?entry=
     assert.match(html, /<h1[^>]*>highlighter<\/h1>/);
     assert.match(html, /aria-label="highlighter preview"/);
     assert.match(html, /Oh, I remember that run/);
-    assert.match(html, /No recording available yet/);
+    assert.match(html, /images\/apps\/highlighter-demo/);
     assert.match(html, /original GPS routes/);
     assert.doesNotMatch(html, /description pages|href="[^"]*\?page=/);
     assert.match(html, /<a(?=[^>]*href="\/projects\/highlighter")(?=[^>]*aria-current="page")[^>]*>highlighter<\/a>/);
     assert.doesNotMatch(html, /href="\/projects\/ryw\b/);
     assert.doesNotMatch(html, />RYW<|Run Your World|Run the World/);
-    assert.doesNotMatch(html, /class="demo-recording"|images\/apps\/(?:ryw|highlighter)-|src="[^"]+\.gif/);
+    assert.doesNotMatch(html, /images\/apps\/ryw-|src="[^"]+\.gif/);
   });
 }
 

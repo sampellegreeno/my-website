@@ -93,11 +93,11 @@ test('legacy app queries open the chosen overview and unknown app IDs have a ret
   assert.match(html, /href="\/projects"/);
 });
 
-test('highlighter detail retains its text-only state at the current URL', () => {
+test('highlighter detail shows its supplied recording at the current URL', () => {
   const html = render('/projects/highlighter');
-  assert.match(html, /No recording available yet/);
+  assert.match(html, /images\/apps\/highlighter-demo/);
   assert.match(html, /original GPS routes|recorded routes/);
-  assert.doesNotMatch(html, /images\/apps\/(?:ryw|highlighter)-|src="[^"]+\.gif/);
+  assert.doesNotMatch(html, /images\/apps\/ryw-|src="[^"]+\.gif/);
 });
 
 test('home, project index and every app use one phone with an expanded layout for selection', () => {

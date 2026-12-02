@@ -40,7 +40,7 @@ test('the compact launcher loads app identities without mounting any recording',
   const html = render();
   const launcher = html.match(/<div class="demo-app-grid">([\s\S]*?)<\/div>/)?.[1] ?? '';
   assert.match(launcher, /aria-label="Open bassh demo"/);
-  assert.match(launcher, /aria-label="Open highlighter overview"/);
+  assert.match(launcher, /aria-label="Open highlighter demo"/);
   assert.match(launcher, /aria-label="Open Kapture demo"/);
   assert.doesNotMatch(html, /images\/apps\/ryw-/);
   assert.match(html, /^<div class="phone-showcase-device"/);
@@ -80,13 +80,11 @@ test('the selected app exposes Home and playback before the phone screen in focu
   assert.match(html, /class="demo-phone-controls"[\s\S]*aria-label="Return to iPhone home screen"[\s\S]*aria-label="Play bassh demo"[\s\S]*class="demo-iphone" role="group"/);
 });
 
-test('a selected highlighter overview stays truthful without invented media', () => {
+test('a selected highlighter opens its supplied recording', () => {
   const html = render({ selectedId: 'ryw' });
-  assert.match(html, /<h3>highlighter<\/h3>/);
-  assert.match(html, /In development/);
-  assert.match(html, /A map of my runs and the places they’ve taken me/);
-  assert.match(html, /No recording available yet/);
-  assert.doesNotMatch(html, /class="demo-recording"|images\/apps\/(?:ryw|highlighter)-|aria-label="Play (?:RYW|highlighter)/);
+  assert.match(html, /images\/apps\/highlighter-demo/);
+  assert.match(html, /aria-label="(?:Play|Pause) highlighter demo"/);
+  assert.doesNotMatch(html, /images\/apps\/ryw-/);
 });
 
 test('no device view adds a synthetic island or notch over supplied captures', () => {

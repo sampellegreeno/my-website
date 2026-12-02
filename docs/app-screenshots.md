@@ -1,6 +1,12 @@
 # App recordings
 
-The homepage and Projects page show an interactive iPhone. Selecting Kapture or bassh opens a short recording of the native app in Simulator. Selecting highlighter opens a written overview. Sam withdrew its screenshot and public image file.
+The homepage and Projects page show an interactive iPhone. Selecting Kapture or bassh opens a short recording of the native app in Simulator. Selecting highlighter opens its owner-supplied recording (see below); its earlier screenshot stays withdrawn.
+
+## highlighter recording — 2 December 2026 (local)
+
+`highlighter-demo.mp4` is Sam's own 49-second iPhone screen recording of highlighter (supplied as a 588 × 1280, 60 fps, 43.7 MB `.mov`). It was re-encoded with FFmpeg to 402 × 874, 12 fps H.264 (CRF 31, `+faststart`), with audio removed: 1,001,232 bytes, keeping it under the 1 MB recording limit. The poster `highlighter-demo-poster.png` (402 × 874) is the frame at 1.5 seconds. Nothing was cut, composited or overlaid. The recording shows Sam's real runs, locations and device name. Unlike the earlier bassh/Kapture captures, it has no companion GIF, because no dated snapshot references one.
+
+Local verification: 120 of 121 tests pass, and type checking and content validation pass. The remaining failure is the existing bassh Mac download test, which can't find `@vercel/blob`. Not deployed.
 
 ## Current Kapture walkthrough — 2 November 2026
 

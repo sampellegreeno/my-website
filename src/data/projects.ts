@@ -63,6 +63,14 @@ export const projects: PersonalProject[] = [
       "I’m starting with runs from Apple Health. I can look through recent runs, open the details and see the recorded routes. The running history stays on the phone.",
       "I’m still building it. For now, it shows the original GPS routes. Matching those to roads and paths, tracking street coverage and colouring repeat visits are still work in progress.",
     ],
+    screenshot: {
+      src: "/images/apps/highlighter-demo.mp4",
+      poster: "/images/apps/highlighter-demo-poster.png",
+      alt: "A recording of highlighter on iPhone: browsing a map of recorded runs, opening run details, the Dashboard and Your world, then a run in Spain.",
+      caption: "Find old runs again on a map of everywhere you’ve been.",
+      width: 402,
+      height: 874,
+    },
   },
   {
     id: "kapture",
