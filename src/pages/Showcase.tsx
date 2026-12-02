@@ -14,7 +14,6 @@ const HomeIntro = () => (
     <p className="location-line"><MapPin size={14} aria-hidden="true" /> Based in the UAE</p>
     <div className="screen-actions">
       <Link className="primary-link" to="/projects">What I’m building <ArrowUpRight size={16} aria-hidden="true" /></Link>
-      <Link className="quiet-link" to="/experience">About my work</Link>
     </div>
   </div>
 );
@@ -53,6 +52,26 @@ const ProjectDetails = ({ project }: { project: PersonalProject }) => (
   </div>
 );
 
+const CareerLogos = () => (
+  <section className="home-career" aria-labelledby="career-title">
+    <p id="career-title" className="screen-kicker">Career</p>
+    <ul className="career-logos">
+      <li>
+        <Link to="/experience?entry=servicenow-uae" aria-label="ServiceNow, current employer">
+          <span className="career-status">Current</span>
+          <img className="career-logo career-logo--servicenow" src="/images/logos/servicenow-logo.png" alt="" width="903" height="141" />
+        </Link>
+      </li>
+      <li>
+        <Link to="/experience?entry=salesforce" aria-label="Salesforce, past employer">
+          <span className="career-status">Past</span>
+          <img className="career-logo career-logo--salesforce" src="/images/logos/salesforce-logo.png" alt="" width="960" height="672" />
+        </Link>
+      </li>
+    </ul>
+  </section>
+);
+
 const Showcase = () => {
   const { pathname, search } = useLocation();
   const { projectId } = useParams();
@@ -71,10 +90,13 @@ const Showcase = () => {
         selectedId={project?.id}
         intro={project ? <ProjectIntro project={project} /> : home ? <HomeIntro /> : <ProjectsIntro />}
         details={project ? <ProjectDetails project={project} /> : home ? (
-          <section id="projects" className="home-projects" aria-labelledby="selected-work-title">
-            <p id="selected-work-title" className="screen-kicker">Personal projects</p>
-            <ProjectLinks compact />
-          </section>
+          <>
+            <CareerLogos />
+            <section id="projects" className="home-projects" aria-labelledby="selected-work-title">
+              <p id="selected-work-title" className="screen-kicker">Personal projects</p>
+              <ProjectLinks compact />
+            </section>
+          </>
         ) : <ProjectLinks />}
       />
     </SiteShell>

@@ -132,7 +132,7 @@ export const entries: CVEntry[] = [
     title: "Quip Black Belt programme",
     context: "Salesforce | Training and webinars",
     paragraphs: [
-      "I ran the Quip Black Belt programme and built a platform for weekly webinars. The training materials I made were used to onboard sales teams across EMEA.",
+      "I took part in the Quip Black Belt programme and built a platform for weekly webinars. The training materials I made were used to onboard sales teams across EMEA.",
     ],
   },
   {

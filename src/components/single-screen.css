@@ -39,6 +39,17 @@
   width: min(100%, clamp(180px, min(22vw, var(--phone-height-width)), 460px));
   max-width: none;
 }
+.home-career { margin-top: 32px; margin-bottom: 4px; }
+.home-career > .screen-kicker { margin-bottom: 12px; color: var(--site-muted); }
+.career-logos { display: flex; align-items: stretch; }
+.career-logos li { display: flex; }
+.career-logos li + li { margin-left: 28px; padding-left: 28px; border-left: 1px solid var(--site-line); }
+.career-logos a { display: grid; align-content: space-between; gap: 10px; min-height: 64px; }
+.career-status { color: var(--site-muted); font-size: var(--site-small-size); line-height: 1.2; }
+.career-logo { display: block; height: auto; object-fit: contain; object-position: left center; align-self: end; }
+.career-logo--servicenow { width: 150px; margin-block: 8px; }
+.career-logo--salesforce { width: 56px; }
+.career-logos a:focus-visible { outline: 2px solid var(--site-ink); outline-offset: 4px; }
 .home-projects { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--site-line); }
 .home-projects > .screen-kicker { margin-bottom: 12px; color: var(--site-muted); }
 .project-links { display: grid; margin-top: 24px; }
@@ -90,6 +101,7 @@
   .site-frame--section .site-main { padding-top: 12px; }
   .screen-kicker { margin-bottom: 16px; }
   .screen-lede { margin-top: 18px; }
+  .home-career { margin-top: 20px; }
   .home-projects { margin-top: 20px; padding-top: 14px; }
   .home-copy .location-line { margin-top: 14px; }
   .home-copy .screen-actions { margin-top: 16px; }

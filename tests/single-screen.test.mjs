@@ -20,7 +20,16 @@ test('home exposes the complete app collection, contact, CV and history in a com
   assert.match(html, /href="\/cv"/);
   assert.doesNotMatch(html, /role="search"|href="\/search(?:[?\/"])/);
   assert.match(html, /href="\/history"/);
-  assert.doesNotMatch(html, /home-career|home-history|demo-selected-description/);
+  assert.doesNotMatch(html, /About my work/);
+  assert.doesNotMatch(html, /home-history|demo-selected-description/);
+});
+
+test('home shows ServiceNow as current and Salesforce as past above the personal projects', () => {
+  const html = render('/');
+  assert.match(html, /<section class="home-career"[^>]*>[\s\S]*?Current<\/span><img[^>]*src="\/images\/logos\/servicenow-logo\.png"[\s\S]*?Past<\/span><img[^>]*src="\/images\/logos\/salesforce-logo\.png"/);
+  assert.match(html, /aria-label="ServiceNow, current employer"/);
+  assert.match(html, /aria-label="Salesforce, past employer"/);
+  assert.ok(html.indexOf('home-career') < html.indexOf('home-projects'), 'Career sits above Personal projects');
 });
 
 test('the mobile launcher hides its status bar and the homepage hides its duplicate project list', async () => {

@@ -21,7 +21,7 @@ const highlights = [
   ['enterprise-front-door', 'servicenow-uae', 'I proposed one place for people in five separate business units to access services.'],
   ['aviation', 'servicenow-uae', 'I’m working on AI and automation ideas for an airport and an international airline.'],
   ['executive-briefings', 'servicenow-uae', 'I run Executive Briefing Centre sessions with customers'],
-  ['quip', 'salesforce', 'I ran the Quip Black Belt programme and built a platform'],
+  ['quip', 'salesforce', 'I took part in the Quip Black Belt programme and built a platform'],
 ];
 
 function assertRoleIndex(html, company) {
