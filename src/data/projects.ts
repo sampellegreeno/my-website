@@ -57,10 +57,10 @@ export const projects: PersonalProject[] = [
     icon: "/images/apps/icon-highlighter.png",
     context: "Personal project · iPhone",
     status: "In development",
-    summary: "A map of my runs and the places they’ve taken me.",
+    summary: "Tracking my runs across the world on a map.",
     paragraphs: [
-      "I wanted a map I could look at and think, ‘Oh, I remember that run.’ Sometimes seeing a little turn in the route is enough to bring the whole thing back. I’m making highlighter so I can find those runs again.",
-      "I’m starting with runs from Apple Health. I can look through recent runs, open the details and see the recorded routes. The running history stays on the phone.",
+      "I run in a lot of different places, and I wanted one map that shows all of them. highlighter is the iPhone app I’m building to track my runs across the world and find them again later.",
+      "It starts with runs from Apple Health. I can look through recent runs, open the details and see the recorded routes, and my running history stays on the phone.",
       "I’m still building it. For now, it shows the original GPS routes. Matching those to roads and paths, tracking street coverage and colouring repeat visits are still work in progress.",
     ],
     screenshot: {
@@ -74,20 +74,20 @@ export const projects: PersonalProject[] = [
   },
   {
     id: "kapture",
-    title: "Kapture",
+    title: "kapture",
     websiteHref: "https://kapturethat.media",
     icon: "/images/apps/kapture-icon.png",
     context: "Personal project · iOS & web",
     status: "In development",
-    summary: "Find a creator whose work you love and make something together.",
+    summary: "A platform for creators to market themselves and for people to find local creative talent.",
     paragraphs: [
-      "I love the moment when you see someone’s work and think, ‘That’s the person I want to make this with.’ I’m building Kapture’s iPhone app and website to help people find photographers, videographers and other creators and start that first conversation.",
+      "kapture is a platform where creators can market themselves and people can find local creative talent, from photographers and videographers to other creators. I’m building it as an iPhone app and a website.",
       "The app keeps project requests, messages, tasks and files together, from the first conversation through to handing over the work. It’s still in development.",
     ],
     screenshot: {
       src: "/images/apps/kapture-journey-demo.mp4",
       poster: "/images/apps/kapture-journey-demo-poster.png",
-      alt: "Kapture demo: discover a creator in Explore, browse their photos, review a project’s status, tasks and uploads, then open your own portfolio.",
+      alt: "kapture demo: discover a creator in Explore, browse their photos, review a project’s status, tasks and uploads, then open your own portfolio.",
       caption: "From discovering a creator to managing a project and your own portfolio.",
       width: 402,
       height: 874,

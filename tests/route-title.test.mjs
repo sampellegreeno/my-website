@@ -10,7 +10,7 @@ const title = (path, search = '') => routeTitle(path, search, sources);
 test('each hash route names its page in the browser tab', () => {
   assert.equal(title('/'), 'Sam Green | Work & side projects');
   assert.equal(title('/projects'), 'Projects | Sam Green');
-  assert.equal(title('/projects/kapture'), 'Kapture | Sam Green');
+  assert.equal(title('/projects/kapture'), 'kapture | Sam Green');
   assert.equal(title('/projects/highlighter'), 'highlighter | Sam Green');
   assert.equal(title('/projects/missing'), 'Project not found | Sam Green');
   assert.equal(title('/experience'), 'Experience | Sam Green');

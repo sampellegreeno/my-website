@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
-test('Kapture has a standalone page at its clean project URLs', async () => {
+test('kapture has a standalone page at its clean project URLs', async () => {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const { rewrites } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
   const cacheDir = await mkdtemp(join(tmpdir(), 'kapture-page-test-'));
@@ -34,7 +34,7 @@ test('Kapture has a standalone page at its clean project URLs', async () => {
       assert.equal(response.status, 200, `${path} must serve the project page`);
       assert.match(response.headers.get('content-type'), /text\/html/);
       const html = await response.text();
-      assert.match(html, /<h1\b[^>]*>Kapture<\/h1>/, 'The route must show Kapture rather than the overview');
+      assert.match(html, /<h1\b[^>]*>kapture<\/h1>/, 'The route must show kapture rather than the overview');
       assert.match(html, /href="https:\/\/samjgreen\.com\/kapture"/, 'The page must identify its canonical public URL');
       assert.match(html, /href="\/#\/projects\/kapture"/, 'The page must link back to its project overview');
       assert.match(html, /href="\/"/, 'The page must link back to the homepage');
@@ -52,7 +52,7 @@ test('Kapture has a standalone page at its clean project URLs', async () => {
   }
 });
 
-test('Kapture does not offer public installation or setup access', async () => {
+test('kapture does not offer public installation or setup access', async () => {
   const html = await readFile(new URL('../public/kapture/index.html', import.meta.url), 'utf8');
   assert.match(html, /I don’t have public installation or setup instructions to share here yet/);
   assert.doesNotMatch(html, /href="\/downloads\/|testflight\.apple\.com|href="[^"]+\.(?:ipa|zip|dmg|pkg)(?:[?#"])/i);

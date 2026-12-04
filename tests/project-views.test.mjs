@@ -30,7 +30,7 @@ for (const route of ['/projects/highlighter', '/projects/ryw', '/projects?entry=
     const html = render(route);
     assert.match(html, /<h1[^>]*>highlighter<\/h1>/);
     assert.match(html, /aria-label="highlighter preview"/);
-    assert.match(html, /Oh, I remember that run/);
+    assert.match(html, /track my runs across the world/);
     assert.match(html, /images\/apps\/highlighter-demo/);
     assert.match(html, /original GPS routes/);
     assert.doesNotMatch(html, /description pages|href="[^"]*\?page=/);
@@ -45,9 +45,9 @@ test('bassh retains access to its tester setup page from its overview', () => {
   assert.match(render('/projects/bassh'), /href="\/bassh#setup"/);
 });
 
-test('Kapture links to its website before the app preview', () => {
+test('kapture links to its website before the app preview', () => {
   const html = render('/projects/kapture');
-  assert.match(html, /<h1[^>]*>Kapture<\/h1>[\s\S]*<a\b[^>]*href="https:\/\/kapturethat\.media"[^>]*>Visit Kapture’s website[\s\S]*<aside class="screen-phone"/);
+  assert.match(html, /<h1[^>]*>kapture<\/h1>[\s\S]*<a\b[^>]*href="https:\/\/kapturethat\.media"[^>]*>Visit kapture’s website[\s\S]*<aside class="screen-phone"/);
 });
 
 test('legacy career highlights open their own selected text with the parent role index', () => {

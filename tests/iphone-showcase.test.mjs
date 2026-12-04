@@ -41,7 +41,7 @@ test('the compact launcher loads app identities without mounting any recording',
   const launcher = html.match(/<div class="demo-app-grid">([\s\S]*?)<\/div>/)?.[1] ?? '';
   assert.match(launcher, /aria-label="Open bassh demo"/);
   assert.match(launcher, /aria-label="Open highlighter demo"/);
-  assert.match(launcher, /aria-label="Open Kapture demo"/);
+  assert.match(launcher, /aria-label="Open kapture demo"/);
   assert.doesNotMatch(html, /images\/apps\/ryw-/);
   assert.match(html, /^<div class="phone-showcase-device"/);
   assert.doesNotMatch(html, /app-directory|phone-showcase-intro|demo-selected-description/);
