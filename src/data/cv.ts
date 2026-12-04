@@ -30,7 +30,7 @@ export const entries: CVEntry[] = [
     context: "Senior Solution Consultant | ServiceNow | UAE",
     paragraphs: [
       "I’m a Senior Solution Consultant at ServiceNow, based in the UAE. I help customers work out how they could use ServiceNow and build demos to show them. Before ServiceNow, I worked at Salesforce.",
-      "At the moment, I work with aviation and wealth management customers, including projects around AI and automation. I also run Executive Briefing Centre sessions with customers in Ireland, the UK, UAE and Singapore.",
+      "At the moment, I work with aviation, AI and security customers, including projects around AI and automation. I also run multi-day Executive Briefing Centre sessions with customers in Ireland, the UK, UAE and Singapore.",
       "Before moving to the UAE, I worked with customers in Ireland. Before that, I specialised in IT Operations Management and Service Operations across EMEA.",
     ],
   },
@@ -40,7 +40,7 @@ export const entries: CVEntry[] = [
     title: "ServiceNow | Senior Solution Consultant, UAE",
     context: "March 2025 to present",
     paragraphs: [
-      "I work with enterprise customers in aviation and wealth management, helping them understand how ServiceNow can support their strategic and operational goals, and demonstrating that value in practice. I design and deliver tailored solutions and demonstrations, including AI and automation initiatives for an airport and an international airline. I support customers across the Middle East from Dubai, drawing on my experience in enterprise presales, technology workflows and IT operations.",
+      "I work with enterprise customers in aviation, AI and security, helping them understand how ServiceNow can support their strategic and operational goals, and demonstrating that value in practice, including autonomous workforce initiatives. I work closely with one of the world’s largest airports on its business technology strategy, using AI and automation to scale its operations as it aims to become the world’s largest airport by passenger capacity by 2032. I’m also helping one of the world’s most awarded airlines shape an IT strategy that uses AI and ServiceNow to improve its employees’ experience. I support customers across the Middle East from Dubai, drawing on my experience in enterprise presales, technology workflows and IT operations.",
       "I manage the customer relationship from initial discovery through to decision, acting as the customer’s principal technical advisor. I coordinate account teams, product specialists and colleagues across ServiceNow so that every function is aligned to a single, clear objective and the customer’s expectations are consistently met. I translate platform capabilities into measurable business outcomes, and I engage with both technical teams and senior executives to demonstrate the value of ServiceNow.",
     ],
   },
@@ -100,9 +100,9 @@ export const entries: CVEntry[] = [
     section: "work",
     roleId: "servicenow-uae",
     title: "One starting point for five business units",
-    context: "ServiceNow | Proposal and demonstration",
+    context: "ServiceNow | Proposal and delivery",
     paragraphs: [
-      "I proposed one place for people in five separate business units to access services. I built a demo and mapped out how IT, HR, Customer Experience, App Development and Asset Management would fit together.",
+      "For one of the UAE’s upcoming AI powerhouses, I proposed and delivered one place for people in five separate business units to access services. I built a demo and mapped out how IT, HR, Customer Experience, App Development and Asset Management would fit together.",
     ],
   },
   {
@@ -112,7 +112,7 @@ export const entries: CVEntry[] = [
     title: "AI and automation in aviation",
     context: "ServiceNow | Current work",
     paragraphs: [
-      "I’m working on AI and automation ideas for an airport and an international airline. My part is working through what ServiceNow could do and building demos.",
+      "I’m working with one of the world’s largest airports and one of the world’s most awarded airlines on how AI and automation can help them grow. For the airport, that means scaling its operations on the way to becoming the world’s largest by passenger capacity by 2032. For the airline, it’s an IT strategy to improve its employees’ experience.",
     ],
   },
   {
@@ -122,7 +122,7 @@ export const entries: CVEntry[] = [
     title: "Executive briefings",
     context: "ServiceNow | Ireland, UK, UAE and Singapore",
     paragraphs: [
-      "I run Executive Briefing Centre sessions with customers in Ireland, the UK, UAE and Singapore. We talk through what they’re trying to do and where ServiceNow could help.",
+      "I run multi-day Executive Briefing Centre sessions with customers in Ireland, the UK, UAE and Singapore. We talk through what they’re trying to do and where ServiceNow could help.",
     ],
   },
   {
